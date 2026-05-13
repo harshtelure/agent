@@ -1,0 +1,44 @@
+# Secrets — never commit
+.env
+*.env
+!*.env.example
+
+# Claude Code local-only files
+.claude/settings.local.json
+.claude/launch.json
+.claude/scheduled_tasks.lock
+.claude/worktrees/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+dist/
+build/
+
+# Node
+node_modules/
+.next/
+.cache/
+
+# Misc
+*.zip
+*.docx
+*.pptx
+*.html
+
+
+# context folder
+ms-context/
+
+# Local-only folders (not submodules, not tracked)
+bk-demo-kb/
+e2e-test/
+mcp-sanity/
+managed-services/
+.playwright-mcp/

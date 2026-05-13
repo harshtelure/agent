@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "context7": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"],
+      "description": "Pulls live, version-pinned docs for any library. Use: 'use context7' in your prompt. Essential for FastAPI, LangChain, LangGraph, SQLAlchemy, Pydantic, React, Celery."
+    },
+    "serena": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["serena-mcp"],
+      "description": "IDE-like code intelligence: symbol search, semantic code navigation, refactoring across the monorepo. Use for large-scale refactors and cross-service impact analysis."
+    },
+    "gitlab-epam": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@zereight/mcp-gitlab"],
+      "env": {
+        "GITLAB_USE_OAUTH": "true",
+        "GITLAB_OAUTH_CLIENT_ID": "04cfd50a52f3bcf64aac00e7f5d16f7e8aa8e36af2919859fa2cfeea1be0cedc",
+        "GITLAB_OAUTH_CLIENT_SECRET": "${GITLAB_OAUTH_CLIENT_SECRET}",
+        "GITLAB_OAUTH_REDIRECT_URI": "http://127.0.0.1:8888/callback",
+        "GITLAB_API_URL": "https://githyd.epam.com/api/v4",
+        "GITLAB_READ_ONLY_MODE": "false",
+        "GITLAB_TOOLSETS": "all",
+        "USE_GITLAB_WIKI": "true",
+        "USE_MILESTONE": "true",
+        "USE_PIPELINE": "true"
+      },
+      "description": "EPAM GitLab integration. Create/review MRs, manage issues, check CI pipelines, browse wiki."
+    }
+  }
+}

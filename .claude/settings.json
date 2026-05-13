@@ -1,0 +1,60 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(make *)",
+      "Bash(docker compose *)",
+      "Bash(docker exec *)",
+      "Bash(docker ps *)",
+      "Bash(docker images *)",
+      "Bash(docker logs *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git add *)",
+      "Bash(git branch*)",
+      "Bash(git stash*)",
+      "Bash(curl *)",
+      "Bash(python3 *)",
+      "Bash(jq *)",
+      "Bash(grep *)",
+      "Bash(find *)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f *)",
+      "Bash(make down-v*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "-c",
+              "FILE=$(echo \"$CLAUDE_TOOL_INPUT\" | jq -r '.file_path // empty' 2>/dev/null); if [ -z \"$FILE\" ]; then exit 0; fi; if echo \"$FILE\" | grep -qE '/kadb-backend/.*\\.py$'; then echo '{\"systemMessage\": \"REBUILD REQUIRED: kadb-backend Python file edited. Run: make build-kadb && make up-kadb from ms-infra/ before testing.\"}'; elif echo \"$FILE\" | grep -qE '/ss-backend/.*\\.py$'; then echo '{\"systemMessage\": \"REBUILD REQUIRED: ss-backend Python file edited. Run: make build-ss && make up-ss from ms-infra/ before testing.\"}'; elif echo \"$FILE\" | grep -qE '/user-service/.*\\.py$'; then echo '{\"systemMessage\": \"REBUILD REQUIRED: user-service Python file edited. Rebuild the user-service image before testing.\"}'; fi; exit 0"
+            ]
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "-c",
+              "CMD=$(echo \"$CLAUDE_TOOL_INPUT\" | jq -r '.command // empty' 2>/dev/null); if echo \"$CMD\" | grep -q 'git commit'; then if echo \"$CMD\" | grep -qi 'co-authored-by.*claude\\|co-author.*claude'; then echo '{\"hookSpecificOutput\": {\"hookEventName\": \"PreToolUse\", \"permissionDecision\": \"deny\", \"permissionDecisionReason\": \"Do not add Claude as a co-author. Remove the Co-Authored-By: Claude line from the commit message.\"}}'; exit 2; fi; fi; exit 0"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
