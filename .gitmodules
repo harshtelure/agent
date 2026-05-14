@@ -1,0 +1,18 @@
+[submodule "kadb-backend"]
+	path = kadb-backend
+	url = git@githyd.epam.com:epm-inai/managed-services-agents/kadb-backend.git
+[submodule "ss-backend"]
+	path = ss-backend
+	url = git@githyd.epam.com:epm-inai/managed-services-agents/ss-backend.git
+[submodule "ms-ui"]
+	path = ms-ui
+	url = git@githyd.epam.com:epm-inai/managed-services-agents/ms-ui.git
+[submodule "user-service"]
+	path = user-service
+	url = git@githyd.epam.com:epm-inai/managed-services-agents/user-service.git
+[submodule "api-gateway"]
+	path = api-gateway
+	url = git@githyd.epam.com:epm-inai/managed-services-agents/api-gateway.git
+[submodule "ms-infra"]
+	path = ms-infra
+	url = git@githyd.epam.com:epm-inai/managed-services-agents/ms-infra.git
