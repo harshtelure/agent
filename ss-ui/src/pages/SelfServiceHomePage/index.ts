@@ -1,0 +1,1 @@
+export { SelfServiceHomePage } from './SelfServiceHomePage';

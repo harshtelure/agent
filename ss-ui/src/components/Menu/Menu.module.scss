@@ -1,0 +1,488 @@
+/* ── KADB Vertical Nav Rail ────────────────────────────────────────────── */
+
+.navRail {
+  width: 56px;
+  min-width: 56px;
+  height: 100vh;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0 12px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.railLogo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  cursor: pointer;
+  color: #fff;
+  transition: background 0.15s ease;
+  flex-shrink: 0;
+
+  svg { width: 20px; height: 20px; }
+
+  &:hover { background: var(--accent-hover); }
+}
+
+.railItem {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+
+  svg { width: 18px; height: 18px; }
+
+  &:hover {
+    background: var(--accent-subtle);
+    color: var(--text-primary);
+  }
+}
+
+.railActive {
+  background: var(--accent-subtle) !important;
+  color: var(--accent) !important;
+}
+
+.railSpacer {
+  flex: 1;
+}
+
+.railTheme {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  transition: all 0.15s ease;
+  margin-bottom: 6px;
+  flex-shrink: 0;
+
+  svg { width: 16px; height: 16px; }
+
+  &:hover {
+    background: var(--accent-subtle);
+    color: var(--text-primary);
+    border-color: var(--accent-border);
+  }
+}
+
+.railUser {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  margin-bottom: 4px;
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+  transition: background 0.15s ease;
+
+  &:hover { background: var(--accent-hover); }
+}
+
+.railUserActive {
+  background: var(--accent-hover) !important;
+  box-shadow: 0 0 0 2px var(--accent-border);
+}
+
+.userMenuWrapper {
+  position: relative;
+  flex-shrink: 0;
+  margin-bottom: 4px;
+}
+
+.userMenu {
+  position: absolute;
+  bottom: 0;
+  left: calc(100% + 10px);
+  width: 200px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.userMenuHeader {
+  padding: 10px 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.userMenuName {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.userMenuEmail {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.userMenuDivider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 0;
+}
+
+.userMenuItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-sans);
+  transition: background 0.12s ease, color 0.12s ease;
+
+  svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  &:hover {
+    background: var(--accent-subtle);
+    color: var(--text-primary);
+  }
+}
+
+.userMenuItemLogout {
+  color: var(--text-muted);
+
+  &:hover {
+    background: rgba(239, 68, 68, 0.08);
+    color: #ef4444;
+  }
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.headerInner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  height: 56px;
+  gap: 1.5rem;
+}
+
+/* Brand */
+.brandSection {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.epamBrand {
+  display: flex;
+  align-items: center;
+  padding-right: 1.25rem;
+  border-right: 1px solid var(--border-light);
+  margin-right: 1.25rem;
+}
+
+.epamLogo {
+  height: 24px;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.8;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  margin-top: 4px;
+  margin-left: 0.5rem;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.logoIcon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.brandLabel {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+.tagline {
+  font-size: 0.6rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Navigation */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.375rem 0.75rem;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+  height: 56px;
+  border-radius: 0;
+  white-space: nowrap;
+
+  .navIcon {
+    display: flex;
+    align-items: center;
+    opacity: 0.7;
+    transition: opacity 0.15s ease;
+  }
+
+  &:hover {
+    color: var(--text-primary);
+
+    .navIcon {
+      opacity: 1;
+    }
+  }
+
+  &.active {
+    color: var(--text-primary);
+    border-bottom-color: var(--accent);
+
+    .navIcon {
+      opacity: 1;
+      color: var(--accent);
+    }
+  }
+}
+
+/* Theme Toggle */
+.themeToggle {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: var(--accent-subtle);
+    color: var(--text-primary);
+    border-color: var(--accent-border);
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Namespace Pill */
+.namespacePill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  background: var(--accent-subtle);
+  border: 1px solid var(--accent-border);
+  border-radius: 20px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  max-width: 220px;
+  overflow: hidden;
+
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  svg {
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+}
+
+/* Auth Section */
+.authSection {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+
+  svg {
+    color: var(--text-muted);
+    flex-shrink: 0;
+  }
+}
+
+.loginBtn {
+  // Handled by UUI Button
+}
+
+.signupBtn {
+  // Handled by UUI Button
+}
+
+/* Modal Styles */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.modalContent {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  padding: 32px;
+  min-width: 400px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  @media (max-width: 640px) {
+    min-width: auto;
+    width: 100%;
+    max-width: 100%;
+    padding: 24px;
+  }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .headerInner {
+    padding: 0 1rem;
+    gap: 1rem;
+  }
+
+  .tagline { display: none; }
+
+  .navLink {
+    padding: 0.375rem 0.5rem;
+
+    span:not(.navIcon) { display: none; }
+  }
+}
+
+@media (max-width: 640px) {
+  .logoIcon { width: 24px; height: 24px; }
+  .brandLabel { font-size: 0.875rem; }
+  .authSection { gap: 0.5rem; }
+  .loginBtn { display: none; }
+}
+
+// ─── Dark Theme Overrides ────────────────────────────────────────────────────
+
+[data-theme="dark"] {
+  .epamLogo { filter: brightness(0) invert(1); opacity: 0.85; }
+}

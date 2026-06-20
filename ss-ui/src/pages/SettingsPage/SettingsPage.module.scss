@@ -1,0 +1,288 @@
+.page {
+  padding: 32px 40px;
+  max-width: 900px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow-y: auto;
+  height: 100%;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  margin-top: 0;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+  margin-top: 0;
+}
+
+.card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.sectionLabel {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 20px;
+  margin-top: 0;
+}
+
+/* Workspace form */
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+
+  @media (max-width: 600px) { grid-template-columns: 1fr; }
+}
+
+.formField {}
+
+.fieldLabel {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.fieldInput {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-family: var(--font-sans);
+  outline: none;
+  box-sizing: border-box;
+
+  &:focus { border-color: var(--accent); }
+}
+
+.fieldSelect {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* API Keys */
+.apiKeyRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+}
+
+.apiKeyBorder {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.apiKeyInfo {}
+
+.apiKeyName {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.apiKeyValue {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  margin-top: 2px;
+}
+
+.apiKeyActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status_success {
+  background: rgba(25, 138, 62, 0.12);
+  color: var(--status-success);
+
+  .statusDot { background: var(--status-success); }
+}
+
+.status_warning {
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--status-warning);
+
+  .statusDot { background: var(--status-warning); }
+}
+
+.statusDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+}
+
+.rotateBtn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 12px;
+  font-family: var(--font-sans);
+  transition: background 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    background: var(--bg-primary);
+    border-color: var(--border-light);
+  }
+}
+
+/* ── KADB connection status banners ─────────────────────────────── */
+
+%statusBannerBase {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.statusBannerOk {
+  @extend %statusBannerBase;
+  background: rgba(25, 138, 62, 0.10);
+  color: var(--status-success, #198a3e);
+  border: 1px solid rgba(25, 138, 62, 0.22);
+}
+
+.statusBannerError {
+  @extend %statusBannerBase;
+  background: rgba(220, 53, 69, 0.10);
+  color: var(--status-error, #dc3545);
+  border: 1px solid rgba(220, 53, 69, 0.22);
+}
+
+.statusBannerChecking {
+  @extend %statusBannerBase;
+  background: var(--bg-primary);
+  color: var(--text-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+.statusIcon {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.statusDetail {
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+/* ── KADB form layout ───────────────────────────────────────────── */
+
+.formStack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Password input with show/hide toggle ───────────────────────── */
+
+.passwordWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  .fieldInput {
+    padding-right: 40px;
+  }
+}
+
+.showKeyBtn {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  line-height: 1;
+
+  &:hover { color: var(--text-secondary); }
+}
+
+/* ── Action row and inline feedback ────────────────────────────── */
+
+.formActions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.saveBtn {
+  padding: 9px 22px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: var(--accent, #2563eb);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+
+  &:hover:not(:disabled) { opacity: 0.88; }
+  &:disabled { opacity: 0.55; cursor: not-allowed; }
+}
+
+.inlineSuccess {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--status-success, #198a3e);
+}
+
+.inlineError {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--status-error, #dc3545);
+}

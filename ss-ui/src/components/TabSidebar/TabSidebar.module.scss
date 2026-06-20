@@ -1,0 +1,74 @@
+.tabSidebar {
+  display: flex;
+  flex-direction: column;
+  width: 140px;
+  min-width: 140px;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border-subtle);
+  padding-top: 8px;
+  gap: 2px;
+  z-index: 10;
+}
+
+.tabLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 0;
+  text-decoration: none;
+  color: rgba(230, 237, 243, 0.45);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  position: relative;
+  border-left: 3px solid transparent;
+}
+
+.tabLink:hover {
+  background: rgba(77, 127, 255, 0.08);
+  color: rgba(230, 237, 243, 0.8);
+}
+
+.tabLink.active {
+  background: rgba(77, 127, 255, 0.1);
+  color: var(--accent);
+  border-left-color: var(--accent);
+}
+
+.tabIcon {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tabIcon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tabLabel {
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.bottomSection {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 12px;
+}

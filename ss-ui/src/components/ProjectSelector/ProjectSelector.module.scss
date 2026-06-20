@@ -1,0 +1,12 @@
+.projectSelector {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 160px;
+  max-width: 240px;
+}
+
+.errorText {
+  color: #dc3545;
+  font-size: 0.875rem;
+}

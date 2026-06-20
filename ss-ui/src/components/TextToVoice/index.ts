@@ -1,0 +1,1 @@
+export { TextToVoice } from './TextToVoice';

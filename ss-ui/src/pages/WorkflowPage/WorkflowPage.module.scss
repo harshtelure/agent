@@ -1,0 +1,284 @@
+/* ============================================
+   WORKFLOW PAGE — Visual graph of agent pipeline
+   ============================================ */
+
+.page {
+  flex: none;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  padding: 2rem;
+  gap: 2rem;
+}
+
+.pageTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.pageSubtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin: 0.25rem 0 0;
+}
+
+/* ── Graph Container ─────────────────────── */
+.graphContainer {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 2rem;
+  position: relative;
+  overflow-x: auto;
+}
+
+.graphSvg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.graphNodes {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Row of nodes at same level ──────────── */
+.nodeRow {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  padding: 0.75rem 0;
+}
+
+/* ── Arrow connector between rows ────────── */
+.arrowConnector {
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  height: 28px;
+}
+
+.arrowConnector svg {
+  color: var(--text-muted);
+  width: 24px;
+  height: 28px;
+}
+
+/* ── Branch indicator ────────────────────── */
+.branchRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+  padding: 0.25rem 0;
+}
+
+.branchLabel {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Node Card ───────────────────────────── */
+.nodeCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid;
+  min-width: 160px;
+  max-width: 220px;
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nodeCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px var(--shadow-md, rgba(0, 0, 0, 0.2));
+}
+
+.nodeName {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.nodeDesc {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+.nodeType {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.5;
+  margin-top: 0.1rem;
+}
+
+/* ── Node type colors ────────────────────── */
+.typeLlm {
+  background: var(--accent-subtle);
+  border-color: var(--accent-border, rgba(59, 130, 246, 0.35));
+  color: var(--accent);
+}
+
+.typeRouter {
+  background: rgba(234, 179, 8, 0.08);
+  border-color: rgba(234, 179, 8, 0.35);
+  color: #facc15;
+}
+
+.typeStrategySelector {
+  background: rgba(234, 179, 8, 0.08);
+  border-color: rgba(234, 179, 8, 0.35);
+  color: #facc15;
+}
+
+.typeRetrieval {
+  background: rgba(34, 197, 94, 0.08);
+  border-color: rgba(34, 197, 94, 0.35);
+  color: #4ade80;
+}
+
+.typeHuman {
+  background: rgba(249, 115, 22, 0.08);
+  border-color: rgba(249, 115, 22, 0.35);
+  color: #fb923c;
+}
+
+.typeTool {
+  background: rgba(168, 85, 247, 0.08);
+  border-color: rgba(168, 85, 247, 0.35);
+  color: #c084fc;
+}
+
+.typeTerminal {
+  background: var(--bg-secondary);
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+  min-width: 100px;
+}
+
+/* ── Legend ───────────────────────────────── */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* ── Data Sources Section ────────────────── */
+.dataSourcesSection {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.sectionTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 1rem;
+}
+
+.sourcesList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.sourceCard {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  min-width: 200px;
+}
+
+.sourceIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.sourceIconKadb {
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+}
+
+.sourceIconMcp {
+  background: rgba(168, 85, 247, 0.12);
+  color: #c084fc;
+}
+
+.sourceName {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sourceDesc {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* ── Loading / Error states ──────────────── */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.errorBanner {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: var(--color-error, #fca5a5);
+  font-size: 0.85rem;
+}

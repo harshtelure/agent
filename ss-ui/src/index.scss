@@ -1,0 +1,387 @@
+/* ============================================
+   KADB — Global Styles
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Titillium+Web:wght@400;600;700&display=swap');
+
+/* ============================================
+   LIGHT THEME (default)
+   ============================================ */
+
+:root {
+  /* Base surfaces */
+  --bg-primary:   #F4F4F4;
+  --bg-secondary: #FFFFFF;
+  --bg-elevated:  rgba(0, 0, 0, 0.03);
+  --bg-glass:     rgba(255, 255, 255, 0.92);
+
+  /* Accent */
+  --accent:        #0F62FE;
+  --accent-hover:  #0043CE;
+  --accent-subtle: rgba(15, 98, 254, 0.08);
+  --accent-border: rgba(15, 98, 254, 0.25);
+
+  /* Text */
+  --text-primary:   #161616;
+  --text-secondary: #525252;
+  --text-muted:     #8D8D8D;
+
+  /* Borders */
+  --border-subtle: rgba(0, 0, 0, 0.07);
+  --border-light:  rgba(0, 0, 0, 0.13);
+
+  /* Status — semantic only */
+  --status-success: #198A3E;
+  --status-warning: #F59E0B;
+  --status-error:   #DA1E28;
+
+  /* Typography */
+  --font-sans:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Titillium Web', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Spacing */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   DARK THEME (opt-in)
+   ============================================ */
+
+[data-theme="dark"] {
+  --bg-primary:   #0D0F19;
+  --bg-secondary: #141623;
+  --bg-elevated:  rgba(255, 255, 255, 0.04);
+  --bg-glass:     rgba(13, 15, 25, 0.92);
+
+  --accent-subtle: rgba(15, 98, 254, 0.12);
+  --accent-border: rgba(15, 98, 254, 0.3);
+
+  --text-primary:   #F4F4F4;
+  --text-secondary: rgba(244, 244, 244, 0.6);
+  --text-muted:     rgba(244, 244, 244, 0.38);
+
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-light:  rgba(255, 255, 255, 0.13);
+
+  /* Status colors — brighter variants for dark backgrounds */
+  --status-success: #4ade80;
+  --status-warning: #facc15;
+  --status-error:   #f87171;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  height: 100%;
+  overflow: hidden;
+}
+
+#app_epam_ai {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  /* UUI ErrorHandler wrapper — must fill and flex */
+  > div:first-child {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+}
+
+/* Selection */
+::selection {
+  background: rgba(15, 98, 254, 0.2);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] ::selection {
+  background: rgba(15, 98, 254, 0.25);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.25);
+  }
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.20);
+  }
+}
+
+/* Links */
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--accent-hover);
+  }
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Utility animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ============================================
+   UUI overrides — remap primary/accent blue to match Graph page (#0F62FE)
+   Applies in BOTH light and dark modes.
+   ============================================ */
+
+.uui-theme-loveship_dark {
+  /* Primary blue — align with --accent (#0F62FE) */
+  --uui-primary-50: #0F62FE;
+  --uui-primary-60: #0043CE;
+  --uui-primary-5: rgba(15, 98, 254, 0.12);
+  --uui-primary-10: rgba(15, 98, 254, 0.18);
+  --uui-primary-20: rgba(15, 98, 254, 0.3);
+
+  /* Accent — match primary */
+  --uui-accent-50: #0F62FE;
+  --uui-accent-60: #0043CE;
+  --uui-accent-5: rgba(15, 98, 254, 0.12);
+
+  /* Links */
+  --uui-link: #0F62FE;
+  --uui-link-hover: #0043CE;
+
+  /* Info */
+  --uui-info-50: #0F62FE;
+
+  /* Focus ring */
+  --uui-outline-focus: rgba(15, 98, 254, 0.5);
+  --uui-control-border-focus: #0F62FE;
+}
+
+/* ============================================
+   UUI Button overrides — match Graph page button styles
+   "Detect Communities" = outline style, "Re-extract" = solid style
+   ============================================ */
+
+/* Outline buttons: transparent bg, accent border, accent text */
+.uui-theme-loveship_dark .uui-button.uui-fill-outline.uui-color-primary {
+  --uui-btn-bg: transparent;
+  --uui-btn-bg-hover: rgba(15, 98, 254, 0.08);
+  --uui-btn-bg-active: rgba(15, 98, 254, 0.14);
+  --uui-btn-border: rgba(15, 98, 254, 0.3);
+  --uui-btn-border-hover: #0F62FE;
+  --uui-btn-caption: #0F62FE;
+  border-radius: 8px;
+}
+
+/* Solid primary buttons: solid blue bg, white text */
+.uui-theme-loveship_dark .uui-button.uui-fill-solid.uui-color-primary {
+  --uui-btn-bg: #0F62FE;
+  --uui-btn-bg-hover: #0043CE;
+  --uui-btn-bg-active: #002D9C;
+  --uui-btn-border: #0F62FE;
+  --uui-btn-border-hover: #0043CE;
+  --uui-btn-caption: #fff;
+  border-radius: 8px;
+}
+
+/* Ghost primary buttons: no bg, accent text, subtle hover */
+.uui-theme-loveship_dark .uui-button.uui-fill-ghost.uui-color-primary {
+  --uui-btn-caption: #0F62FE;
+  --uui-btn-bg-hover: rgba(15, 98, 254, 0.08);
+  --uui-btn-bg-active: rgba(15, 98, 254, 0.14);
+  --uui-btn-border-hover: rgba(15, 98, 254, 0.2);
+  border-radius: 8px;
+}
+
+/* Ghost secondary buttons: muted text, subtle hover */
+.uui-theme-loveship_dark .uui-button.uui-fill-ghost.uui-color-secondary {
+  --uui-btn-bg-hover: rgba(15, 98, 254, 0.06);
+  --uui-btn-bg-active: rgba(15, 98, 254, 0.1);
+  border-radius: 8px;
+}
+
+/* Solid accent buttons: same as solid primary */
+.uui-theme-loveship_dark .uui-button.uui-fill-solid.uui-color-accent {
+  --uui-btn-bg: #0F62FE;
+  --uui-btn-bg-hover: #0043CE;
+  --uui-btn-bg-active: #002D9C;
+  --uui-btn-border: #0F62FE;
+  --uui-btn-border-hover: #0043CE;
+  --uui-btn-caption: #fff;
+  border-radius: 8px;
+}
+
+/* TabButton active — accent underline */
+.uui-theme-loveship_dark .uui-tab-button.uui-active::after {
+  background-color: #0F62FE;
+}
+
+.uui-theme-loveship_dark .uui-tab-button.uui-active {
+  color: #0F62FE;
+}
+
+/* ============================================
+   UUI overrides — apply light values to UUI components in LIGHT mode.
+   The UUI library defaults to loveship_dark, so we override its CSS vars
+   to light surfaces / dark text only when our app is in light mode.
+   ============================================ */
+
+[data-theme="light"] .uui-theme-loveship_dark {
+  --uui-text-primary: #303240;
+  --uui-text-secondary: #474A59;
+  --uui-text-tertiary: #6C6F80;
+  --uui-text-disabled: #ACAFBF;
+
+  --uui-surface-main: #FFFFFF;
+  --uui-surface-higher: #F5F6FA;
+  --uui-surface-highest: #EBEDF5;
+  --uui-surface-sunken: #EBEDF5;
+
+  --uui-divider: #CED0DB;
+  --uui-divider-light: #E1E3EB;
+
+  --uui-control-bg: #FFFFFF;
+  --uui-control-bg-disabled: #F5F6FA;
+  --uui-control-text: #303240;
+  --uui-control-text-disabled: #6C6F80;
+  --uui-control-placeholder: #6C6F80;
+  --uui-control-border: #CED0DB;
+  --uui-control-border-hover: #6C6F80;
+  --uui-control-icon: #ACAFBF;
+  --uui-control-icon-disabled: #ACAFBF;
+
+  --uui-icon: #6C6F80;
+  --uui-icon-hover: #474A59;
+  --uui-icon-active: #303240;
+  --uui-icon-disabled: #ACAFBF;
+
+  --uui-neutral-10: #EBEDF5;
+  --uui-neutral-20: #CED0DB;
+  --uui-neutral-30: #6C6F80;
+  --uui-neutral-40: #474A59;
+  --uui-neutral-50: #303240;
+
+  /* Primary subtle backgrounds — lighter in light mode */
+  --uui-primary-5: rgba(15, 98, 254, 0.06);
+  --uui-primary-10: rgba(15, 98, 254, 0.1);
+  --uui-accent-5: rgba(15, 98, 254, 0.06);
+}
+
+[data-theme="light"] .uui-theme-loveship_dark .uui-button.uui-fill-ghost.uui-color-secondary,
+[data-theme="light"] .uui-theme-loveship_dark .uui-button.uui-fill-ghost.uui-color-neutral {
+  --uui-btn-caption: #474A59;
+  --uui-btn-bg-hover: rgba(0, 0, 0, 0.05);
+  --uui-btn-bg-active: rgba(0, 0, 0, 0.08);
+  --uui-btn-border-hover: rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="light"] .uui-theme-loveship_dark .uui-button.uui-fill-outline.uui-color-secondary {
+  --uui-btn-caption: #303240;
+  --uui-btn-border: rgba(0, 0, 0, 0.2);
+  --uui-btn-border-hover: rgba(0, 0, 0, 0.35);
+  --uui-btn-bg-hover: rgba(0, 0, 0, 0.04);
+  --uui-btn-bg-active: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .uui-theme-loveship_dark .uui-icon_button.uui-color-secondary {
+  --uui-icon_btn: #6C6F80;
+  --uui-icon_btn-hover: #303240;
+  --uui-icon_btn-active: #303240;
+}
+
+/* Warning badges — light amber in light mode, matching dark mode appearance */
+[data-theme="light"] .uui-theme-loveship_dark .uui-badge.uui-fill-outline.uui-color-warning {
+  --uui-badge-bg: rgba(245, 158, 11, 0.08);
+  --uui-badge-border: rgba(245, 158, 11, 0.45);
+  --uui-badge-caption: #B45309;
+  --uui-badge-indicator: #F59E0B;
+}
+
+/* ============================================
+   Global Shell Layout
+   ============================================ */
+
+.kadb-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+
+.kadb-main {
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}

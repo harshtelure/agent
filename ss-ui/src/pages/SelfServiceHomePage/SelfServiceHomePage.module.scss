@@ -1,0 +1,70 @@
+/* ============================================
+   SELF-SERVICE HOME PAGE
+   Minimal two-panel layout: history + chat
+   ============================================ */
+
+.pageWrapper {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+/* ── Chat Area ─────────────────────────────── */
+.chatArea {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Welcome Panel (unauthenticated) ───────── */
+.welcomePanel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.welcomeIcon {
+  font-size: 4rem;
+  margin-bottom: 0.5rem;
+}
+
+.welcomeTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+
+.welcomeSubtitle {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.55);
+  max-width: 400px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ─── Light Theme Overrides ────────────────────────────────────────────────────
+
+[data-theme="light"] {
+  .welcomeTitle { color: var(--text-primary); }
+  .welcomeSubtitle { color: var(--text-muted); }
+}

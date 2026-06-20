@@ -1,0 +1,138 @@
+.flaskIcon {
+  color: var(--accent);
+  width: 2rem;
+  height: 2rem;
+}
+
+.telegramIcon {
+  width: 3rem;
+  height: 3rem;
+  fill: var(--accent);
+}
+
+.inputText {
+  font-size: 1.8rem;
+  text-align: right;
+  font-weight: 400;
+}
+
+.askAnythingTextarea {
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-weight: 400;
+  font-size: 1.5rem;
+  outline: none;
+  box-shadow: none;
+  min-height: 2.5rem;
+  max-height: 4.5rem;
+  margin: 0;
+  border-radius: 0;
+  line-height: 2.45rem;
+}
+
+.askAnythingTextarea::placeholder {
+  color: #b0b0b0;
+  opacity: 1;
+}
+
+.askAnythingTextarea:disabled {
+  background: transparent;
+  color: #888;
+  cursor: not-allowed;
+}
+
+.askAnythingTextarea:focus {
+  border: none !important;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+.askAnythingInner {
+  width: 100%;
+}
+
+.buttonRow {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+  justify-content: flex-start;
+}
+
+.askAnythingContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 200.75rem;
+  border: 0.2rem solid var(--accent);
+  border-radius: 1rem;
+  min-height: 5.5rem;
+  padding: 2rem 2.5rem;
+  box-sizing: border-box;
+  position: relative;
+  gap: 2rem;
+  margin-left: 0.75rem;
+}
+
+.footerButtonRow {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0.8rem;
+}
+
+.cardSearchIcon {
+  min-width: 3.5rem;
+  min-height: 3.5rem;
+  justify-content: center;
+  border: 0.1rem solid #0e0e0e;
+  border-radius: 50%;
+  background: #444;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.active {
+  border: 0.2rem solid var(--accent) !important;
+  background: inherit !important;
+}
+
+.sendBtn {
+  margin-left: auto;
+  min-width: 3.5rem;
+  min-height: 3.5rem;
+  border-radius: 50%;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  transition: background 0.3s, border 0.3s, color 0.3s;
+}
+
+.sendBtn:focus,
+.sendBtn:active,
+.sendBtn:hover {
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.sendBtn:disabled {
+  border: none;
+  color: #888;
+  cursor: not-allowed;
+}
+
+.sendBtn:disabled svg {
+  fill: #888 !important;
+}
