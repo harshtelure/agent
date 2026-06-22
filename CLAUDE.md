@@ -148,12 +148,14 @@ Agents — delegate tasks by mentioning them:
 - `@kadb-dev` — KADB backend development, architecture guidance
 - `@ss-dev` — Self-service backend (ss-backend) development, config and integration guidance
 - `@ms-reviewer` — architecture-aware code review
+- `@gcp-deployer` — GCP deployment, Terraform, Secret Manager, IAP SSH, VM troubleshooting
 
 Slash commands:
 - `/build [service]` — rebuild + restart a service (`kadb`, `ss`, `frontend`, `gateway`, `all`)
 - `/status` — health check all containers with URLs
 - `/pipeline [project_key]` — check KG pipeline state in Redis + DB
 - `/review [staged|last-commit|file]` — full architecture-aware code review
+- `/deploy-gcp [service]` — deploy to GCP (all repos or a single service)
 
 Hooks (automatic, in `.claude/settings.json`):
 - Editing a `.py` file in a Docker-baked service → rebuild reminder injected
